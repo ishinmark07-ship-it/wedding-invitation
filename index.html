@@ -4,64 +4,50 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>M + C Wedding Invitation</title>
-
 <style>
 * { box-sizing: border-box; }
-
 html, body {
   width: 100%;
-  min-height: 100%;
+  height: 100%;
   margin: 0;
-}
-
-body {
   background: #f7eee6;
-  font-family: Georgia, serif;
-  overflow-x: hidden;
+  overflow: hidden;
 }
+body { font-family: Georgia, serif; }
 
 #envelopePage {
   width: 100%;
   height: 100vh;
   height: 100dvh;
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 15px;
+  padding: 0;
   overflow: hidden;
+  background: #f7eee6;
 }
-
 .envelopeButton {
   width: 100%;
-  max-width: 650px;
-  max-height: 85%;
+  height: 100%;
   border: 0;
   padding: 0;
+  margin: 0;
   background: transparent;
   cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   transition: transform 1.2s ease, opacity 1s ease;
 }
-
 .envelopeButton img {
   width: 100%;
-  max-height: 80vh;
-  max-height: 80dvh;
+  height: 100%;
   object-fit: contain;
   display: block;
 }
-
 .envelopeButton.open {
   transform: scale(1.12) rotateY(65deg);
   opacity: 0;
-}
-
-.instruction {
-  color: #85694f;
-  letter-spacing: 2px;
-  font-size: 13px;
-  margin-top: 20px;
-  text-align: center;
 }
 
 #invitationPage {
@@ -69,56 +55,40 @@ body {
   width: 100%;
   height: 100vh;
   height: 100dvh;
-  min-height: 100vh;
-  min-height: 100dvh;
   margin: 0;
   padding: 0;
   overflow: hidden;
+  background: #f7eee6;
   animation: reveal 1.3s ease;
 }
-
 #invitationPage iframe {
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  min-height: 100%;
+  height: 100%;
   border: 0;
   display: block;
-  background: white;
+  background: #f7eee6;
 }
-
 @keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .envelopeButton, #invitationPage { transition: none; animation: none; }
 }
 </style>
 </head>
-
 <body>
-
-<!-- PAGE 1: YOUR ORIGINAL CANVA ENVELOPE -->
+<!-- FIRST SCREEN: ORIGINAL CANVA ENVELOPE ARTWORK -->
 <section id="envelopePage">
-  <button class="envelopeButton"
-          id="envelope"
+  <button class="envelopeButton" id="envelope"
           onclick="openInvitation()"
           aria-label="Open wedding invitation">
     <img src="1_20261219_154637_0000.png"
          alt="M and C wedding envelope">
   </button>
-  <p class="instruction">TAP TO OPEN OUR INVITATION ♥</p>
 </section>
 
-<!-- PAGE 2: WEDDING INVITATION -->
+<!-- SECOND SCREEN: CANVA WEDDING INVITATION -->
 <section id="invitationPage">
   <iframe
     src="https://www.canva.com/design/DAHeKCp2Zs4/oZ2abEmcbjE9uqyJ5YNxLg/view?embed"
@@ -130,7 +100,6 @@ body {
 function openInvitation() {
   const envelope = document.getElementById("envelope");
   envelope.classList.add("open");
-
   setTimeout(function() {
     document.getElementById("envelopePage").style.display = "none";
     document.getElementById("invitationPage").style.display = "block";
@@ -138,6 +107,5 @@ function openInvitation() {
   }, 1100);
 }
 </script>
-
 </body>
 </html>
