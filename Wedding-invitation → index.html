@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M + C Wedding Invitation</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f7eee6;
+  font-family: Georgia, serif;
+}
+
+#envelopePage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  overflow: hidden;
+}
+
+.envelopeButton {
+  width: 100%;
+  max-width: 650px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 1.2s ease, opacity 1s ease;
+}
+
+.envelopeButton img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.envelopeButton.open {
+  transform: scale(1.12) rotateY(65deg);
+  opacity: 0;
+}
+
+.instruction {
+  color: #85694f;
+  letter-spacing: 2px;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+#invitationPage {
+  display: none;
+  min-height: 100vh;
+  padding: 12px;
+  text-align: center;
+  animation: reveal 1.3s ease;
+}
+
+#invitationPage iframe {
+  width: 100%;
+  height: 85vh;
+  border: none;
+  display: block;
+  background: white;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: YOUR ORIGINAL CANVA ENVELOPE -->
+
+<section id="envelopePage">
+
+  <button class="envelopeButton"
+          id="envelope"
+          onclick="openInvitation()"
+          aria-label="Open wedding invitation">
+
+    <img src="envelope.png"
+         alt="M and C wedding envelope">
+
+  </button>
+
+  <p class="instruction">TAP TO OPEN OUR INVITATION ♥</p>
+
+</section>
+
+<!-- PAGE 2: WEDDING INVITATION -->
+
+<section id="invitationPage">
+
+  <iframe
+    src="https://www.canva.com/design/DAHeAihkVRg/rGcHSEVCHZ3xPtSair2bgg/view?embed"
+    allowfullscreen>
+  </iframe>
+
+</section>
+
+<script>
+function openInvitation() {
+
+  const envelope = document.getElementById("envelope");
+
+  envelope.classList.add("open");
+
+  setTimeout(function() {
+
+    document.getElementById("envelopePage")
+      .style.display = "none";
+
+    document.getElementById("invitationPage")
+      .style.display = "block";
+
+    window.scrollTo(0, 0);
+
+  }, 1100);
+
+}
+</script>
+
+</body>
+</html>
