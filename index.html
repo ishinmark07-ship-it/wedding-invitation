@@ -53,17 +53,16 @@ body { font-family: Georgia, serif; }
   transform-origin: center center;
 }
 .envelopeButton:active img {
-  transform: scale(.985);
+  transform: scale(.995);
 }
 .envelopeButton.open {
   pointer-events: none;
-  animation: envelopeOpen 950ms cubic-bezier(.22,.75,.25,1) forwards;
+  animation: envelopeOpen 900ms cubic-bezier(.4,0,.2,1) forwards;
 }
 @keyframes envelopeOpen {
   0% { transform: scale(1); opacity: 1; }
-  18% { transform: scale(.97) rotateX(5deg); opacity: 1; }
-  48% { transform: scale(1.04) translateY(-12px) rotateY(-9deg); opacity: 1; }
-  100% { transform: scale(1.16) translateY(-8px) rotateY(48deg); opacity: 0; }
+  35% { transform: scale(1.015) rotateY(-4deg); opacity: 1; }
+  100% { transform: scale(1.025) rotateY(13deg); opacity: 0; }
 }
 
 #invitationPage {
@@ -80,7 +79,7 @@ body { font-family: Georgia, serif; }
 }
 #invitationPage.show {
   display: block;
-  animation: invitationReveal 1.2s ease both;
+  animation: invitationReveal 700ms ease both;
 }
 #invitationPage iframe {
   width: 100%;
@@ -90,8 +89,8 @@ body { font-family: Georgia, serif; }
   background: #f7eee6;
 }
 @keyframes invitationReveal {
-  from { opacity: 0; transform: scale(1.025); }
-  to { opacity: 1; transform: scale(1); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .envelopeButton.open, #invitationPage.show { animation: none; }
@@ -134,7 +133,7 @@ function openInvitation() {
     envelopePage.style.display = "none";
     invitationPage.classList.add("show");
     window.scrollTo(0, 0);
-  }, 820);
+  }, 780);
 }
 </script>
 </body>
