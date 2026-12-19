@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>M + C | Wedding Invitation</title>
 
 <style>
@@ -12,58 +12,161 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: #f4e9df;
-  font-family: Georgia, serif;
+  background: linear-gradient(135deg,#f8eee5,#ead8c5,#f7eee6);
+  font-family: Georgia,serif;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   text-align: center;
+  color: #795d49;
 }
 
-#opening { padding: 25px; }
+#opening {
+  width: 100%;
+  padding: 25px 15px;
+}
 
-#opening h2 { color: #795d49; font-weight: normal; }
+.heading {
+  font-size: 28px;
+  font-weight: normal;
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  font-size: 13px;
+  letter-spacing: 2px;
+}
 
 .envelope {
   position: relative;
-  width: 300px;
-  height: 190px;
-  margin: 65px auto 30px;
+  width: min(330px,85vw);
+  height: 210px;
+  margin: 85px auto 35px;
   background: #c9a987;
+  border-radius: 4px;
+  box-shadow: 0 18px 35px #62452b35;
   cursor: pointer;
-  border-radius: 5px;
-  box-shadow: 0 12px 30px #0002;
+  perspective: 900px;
 }
 
-.envelope::before {
-  content: "";
+.card {
+  position: absolute;
+  width: 82%;
+  height: 175px;
+  left: 9%;
+  top: 10px;
+  background: #fffaf3;
+  border: 1px solid #dfc8a8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  transition: transform 1.5s ease;
+}
+
+.card span {
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.card strong {
+  font-size: 25px;
+  font-weight: normal;
+  margin: 12px;
+}
+
+.back {
   position: absolute;
   inset: 0;
-  background: #dfc4a5;
-  clip-path: polygon(0 0, 50% 60%, 100% 0);
-  transform-origin: top;
-  transition: transform 1s ease;
-  z-index: 3;
+  background: #c9a987;
+  z-index: 0;
 }
 
-.envelope::after {
-  content: "♥";
+.left, .right, .bottom {
   position: absolute;
-  top: 75px;
-  left: 135px;
-  color: #8b4545;
-  font-size: 32px;
+  inset: 0;
+  z-index: 2;
+}
+
+.left {
+  background: #dfc4a5;
+  clip-path: polygon(0 0,50% 50%,0 100%);
+}
+
+.right {
+  background: #d6b995;
+  clip-path: polygon(100% 0,50% 50%,100% 100%);
+}
+
+.bottom {
+  background: #c5a27c;
+  clip-path: polygon(0 100%,50% 48%,100% 100%);
+}
+
+.flap {
+  position: absolute;
+  inset: 0;
+  background: #ead4b9;
+  clip-path: polygon(0 0,100% 0,50% 58%);
+  transform-origin: top center;
+  transition: transform 1s ease;
   z-index: 4;
 }
 
-.envelope.open::before { transform: rotateX(180deg); }
+.seal {
+  position: absolute;
+  top: 83px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 53px;
+  height: 53px;
+  background: #a66c57;
+  color: #fff4e8;
+  border: 2px solid #d6b48b;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  z-index: 5;
+  box-shadow: 0 3px 8px #0003;
+  transition: opacity .5s ease;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+.envelope.open .card {
+  transform: translateY(-145px);
+}
+
+.hint {
+  font-size: 14px;
+  letter-spacing: 1px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .45; }
+}
 
 #invitation {
   display: none;
   width: 100%;
   min-height: 100vh;
-  padding: 20px;
+  padding: 15px;
   animation: reveal 1.2s ease;
+}
+
+#invitation h2 {
+  font-weight: normal;
+  letter-spacing: 3px;
 }
 
 #invitation iframe {
@@ -74,11 +177,12 @@ body {
   margin: 20px auto;
   border: none;
   border-radius: 8px;
+  background: white;
 }
 
 .rsvp {
   display: inline-block;
-  padding: 14px 35px;
+  padding: 14px 38px;
   margin: 20px;
   background: #947457;
   color: white;
@@ -87,8 +191,13 @@ body {
 }
 
 @keyframes reveal {
-  from { opacity: 0; transform: translateY(30px); }
+  from { opacity: 0; transform: translateY(25px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@media(max-width:400px) {
+  .envelope { height: 185px; }
+  .seal { top: 72px; }
 }
 </style>
 </head>
@@ -96,10 +205,29 @@ body {
 <body>
 
 <section id="opening">
-  <h2>You're Invited</h2>
+  <p class="subtitle">TOGETHER WITH THEIR FAMILIES</p>
+  <h1 class="heading">You're Invited</h1>
+
   <div class="envelope" id="envelope"
-       onclick="openInvitation()"></div>
-  <p>Tap the envelope to open ❤️</p>
+       onclick="openInvitation()">
+
+    <div class="back"></div>
+
+    <div class="card">
+      <span>THE WEDDING OF</span>
+      <strong>M + C</strong>
+      <span>OPEN OUR INVITATION</span>
+    </div>
+
+    <div class="left"></div>
+    <div class="right"></div>
+    <div class="bottom"></div>
+    <div class="flap"></div>
+
+    <div class="seal">M+C</div>
+  </div>
+
+  <p class="hint">TAP TO OPEN OUR INVITATION ♥</p>
 </section>
 
 <section id="invitation">
@@ -113,19 +241,24 @@ body {
   <a class="rsvp"
      href="YOUR_GOOGLE_FORM_LINK"
      target="_blank">
-     RSVP NOW
+    RSVP NOW
   </a>
 </section>
 
 <script>
+let opened = false;
+
 function openInvitation() {
-  const envelope = document.getElementById("envelope");
-  envelope.classList.add("open");
+  if (opened) return;
+  opened = true;
+
+  document.getElementById("envelope")
+    .classList.add("open");
 
   setTimeout(() => {
     document.getElementById("opening").style.display = "none";
     document.getElementById("invitation").style.display = "block";
-  }, 1000);
+  }, 2200);
 }
 </script>
 
