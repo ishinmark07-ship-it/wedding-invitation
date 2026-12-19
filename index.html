@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M + C | Wedding Invitation</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #f4e9df;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+#opening { padding: 25px; }
+
+#opening h2 { color: #795d49; font-weight: normal; }
+
+.envelope {
+  position: relative;
+  width: 300px;
+  height: 190px;
+  margin: 65px auto 30px;
+  background: #c9a987;
+  cursor: pointer;
+  border-radius: 5px;
+  box-shadow: 0 12px 30px #0002;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #dfc4a5;
+  clip-path: polygon(0 0, 50% 60%, 100% 0);
+  transform-origin: top;
+  transition: transform 1s ease;
+  z-index: 3;
+}
+
+.envelope::after {
+  content: "♥";
+  position: absolute;
+  top: 75px;
+  left: 135px;
+  color: #8b4545;
+  font-size: 32px;
+  z-index: 4;
+}
+
+.envelope.open::before { transform: rotateX(180deg); }
+
+#invitation {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+  animation: reveal 1.2s ease;
+}
+
+#invitation iframe {
+  width: 100%;
+  max-width: 1000px;
+  height: 75vh;
+  display: block;
+  margin: 20px auto;
+  border: none;
+  border-radius: 8px;
+}
+
+.rsvp {
+  display: inline-block;
+  padding: 14px 35px;
+  margin: 20px;
+  background: #947457;
+  color: white;
+  text-decoration: none;
+  border-radius: 30px;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<section id="opening">
+  <h2>You're Invited</h2>
+  <div class="envelope" id="envelope"
+       onclick="openInvitation()"></div>
+  <p>Tap the envelope to open ❤️</p>
+</section>
+
+<section id="invitation">
+  <h2>M + C</h2>
+
+  <iframe
+    src="https://www.canva.com/design/DAHeAihkVRg/rGcHSEVCHZ3xPtSair2bgg/view?embed"
+    allowfullscreen>
+  </iframe>
+
+  <a class="rsvp"
+     href="YOUR_GOOGLE_FORM_LINK"
+     target="_blank">
+     RSVP NOW
+  </a>
+</section>
+
+<script>
+function openInvitation() {
+  const envelope = document.getElementById("envelope");
+  envelope.classList.add("open");
+
+  setTimeout(() => {
+    document.getElementById("opening").style.display = "none";
+    document.getElementById("invitation").style.display = "block";
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
